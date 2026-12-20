@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"${CLAUDE_PROJECT_DIR:-.}\" || exit 0; ls tests/test_*.py >/dev/null 2>&1 || exit 0; PY=python3; for v in .venv venv; do [ -x \"$v/bin/python\" ] && PY=\"$v/bin/python\" && break; done; \"$PY\" -c \"import pytest, fastapi, scapy, sqlalchemy\" 2>/dev/null || exit 0; \"$PY\" -m pytest tests/ -q -p no:cacheprovider >&2 || exit 2"
+          }
+        ]
+      }
+    ]
+  }
+}
